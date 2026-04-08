@@ -166,21 +166,23 @@ spec:
               value: {{ .Values.secret.nexusSecret.mountPath }}/{{ .Values.secret.nexusSecret.name }}
           {{ end }}
           {{ end }}
+          {{ if .Values.license | default false }}
             - name: LICENSE_FILE
           {{- if or .Values.aws.secretmanager.enabled .Values.azure.keyvault.enabled  }}
               value: /nxrm-secrets/{{ .Values.secret.license.name }}
           {{ else }}
               value: {{ .Values.secret.license.licenseSecret.mountPath }}/{{ .Values.secret.license.name }}
           {{ end }}
+          {{ end }}
             - name: INSTALL4J_ADD_VM_PARAMS
           {{- if .Values.statefulset.clustered }}
-              value: "{{ .Values.statefulset.container.env.install4jAddVmParams }} -Dnexus.licenseFile=${LICENSE_FILE} \
+              value: "{{ .Values.statefulset.container.env.install4jAddVmParams }} {{ if .Values.license | default false }}-Dnexus.licenseFile=${LICENSE_FILE}{{ end }} \
           -Dnexus.datastore.clustered.enabled={{ .Values.statefulset.clustered }} -Djava.util.prefs.userRoot=${NEXUS_DATA}/javaprefs \
           -Dnexus.datastore.nexus.jdbcUrl=jdbc:postgresql://${DB_HOST}:{{ .Values.statefulset.container.env.nexusDBPort }}/${DB_NAME}{{ .Values.statefulset.container.env.jdbcUrlParams }} \
           -Dnexus.datastore.nexus.username=${DB_USER} \
           -Dnexus.datastore.nexus.password=${DB_PASSWORD}"
           {{ else }}
-              value: "{{ .Values.statefulset.container.env.install4jAddVmParams }} -Dnexus.licenseFile=${LICENSE_FILE} \
+              value: "{{ .Values.statefulset.container.env.install4jAddVmParams }} {{ if .Values.license | default false }}-Dnexus.licenseFile=${LICENSE_FILE}{{ end }} \
               -Dnexus.datastore.enabled=true -Djava.util.prefs.userRoot=${NEXUS_DATA}/javaprefs \
               -Dnexus.datastore.nexus.jdbcUrl=jdbc:postgresql://${DB_HOST}:{{ .Values.statefulset.container.env.nexusDBPort }}/${DB_NAME}{{ .Values.statefulset.container.env.jdbcUrlParams }} \
               -Dnexus.datastore.nexus.username=${DB_USER} \

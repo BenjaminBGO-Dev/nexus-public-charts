@@ -1,8 +1,9 @@
 # Declare variables to be passed into your templates.
+license: false
 namespaces:
   nexusNs:
-    enabled: true
-    name: "nexusrepo"
+    enabled: false
+    name: "nexus"
   cloudwatchNs:
     enabled: false
     name: amazon-cloudwatch
@@ -97,11 +98,11 @@ statefulset:
     resources:
       # See help documentation, these are minimum system requirements
       requests:
-        cpu: 8
-        memory: "8Gi"
+        cpu: 2
+        memory: "4Gi"
       limits:
-        cpu: 16
-        memory: "16Gi"
+        cpu: 2
+        memory: "4Gi"
     containerPort: 8081
     pullPolicy: IfNotPresent
     terminationGracePeriod: 120
