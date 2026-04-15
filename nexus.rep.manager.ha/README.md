@@ -1,27 +1,28 @@
 <!--
 
-    Sonatype Nexus (TM) Open Source Version
-    Copyright (c) 2008-present Sonatype, Inc.
-    All rights reserved. Includes the third-party code listed at http://links.sonatype.com/products/nexus/oss/attributions.
+    Nexus Repository OSS Helm Chart (Fork)
 
-    This program and the accompanying materials are made available under the terms of the Eclipse Public License Version 1.0,
-    which accompanies this distribution and is available at http://www.eclipse.org/legal/epl-v10.html.
 
-    Sonatype Nexus (TM) Professional Version is available from Sonatype, Inc. "Sonatype" and "Sonatype Nexus" are trademarks
-    of Sonatype, Inc. Apache Maven is a trademark of the Apache Software Foundation. M2eclipse is a trademark of the
-    Eclipse Foundation. All other trademarks are the property of their respective owners.
+    This repository is a fork of the official Nexus Repository Helm charts,
+    adapted to support deployment of the Nexus Repository Community edition.
+
+    This program and the accompanying materials are made available under the terms
+    of the Eclipse Public License Version 1.0,
+    which accompanies this distribution and is available at
+    http://www.eclipse.org/legal/epl-v10.html.
 
 -->
 
 # Helm Chart for High Availability (HA) and Resilient Deployments
 
-This Helm chart configures the Kubernetes resources that are needed for HA or resilient Nexus Repository Pro deployments in AWS, Azure, or on-premises.
+This repository is a fork of the official Nexus Repository Helm charts. It has been adapted to enable deployment of the Nexus Repository Community (OSS) edition in Kubernetes environments.
 
-- Have an idea for an improvement? Pro customers can submit ideas through [Sonatype's Ideas portal](https://ideas.sonatype.com/).
-- If you encounter any problems/issues with the helm chart, please contact Sonatype support as support@sonatype.com
+This Helm chart configures the Kubernetes resources required for high availability (HA) or resilient Nexus Repository deployments across AWS, Azure, or on-premises infrastructure.
 
-> **_NOTE:_** Sonatype does not support or plan to support using a Helm chart for deployments using embedded databases, which includes all OSS deployments. Using Kubernetes to manage an application with an embedded database is a leading cause of corruption, outages, and data loss.
+- Have an idea for improvement? Contributions and suggestions are welcome via issues or pull requests in this repository.
+- If you encounter problems or issues with the Helm chart, please open an issue in this repository.
 
+> **NOTE:** Deploying applications with embedded databases in Kubernetes environments can lead to instability, including risks of data corruption, outages, or data loss. Careful consideration and appropriate safeguards are strongly recommended when using such configurations.
 ---
 
 # Pre-requisites

@@ -3,10 +3,10 @@ entries:
   nxrm-ha:
   - apiVersion: v2
     appVersion: 3.91.0
-    created: "2026-04-08T16:41:27.77545829+02:00"
+    created: "2026-04-15T09:33:48.835028182+02:00"
     description: Resilient Deployment of Sonatype Nexus Repository - Universal Binary
       repository
-    digest: 9fe41f3960a4d679be5ba77fc90d0259448b79ca389387f05d0493be41ee360c
+    digest: 3e02c78f1b3d9aaa94a2d9b9f9a20c0503233219a228ad43ed0b2084d74cb066
     home: https://www.sonatype.com/products/sonatype-nexus-repository
     icon: https://sonatype.github.io/helm3-charts/NexusRepo_Vertical.svg
     keywords:
@@ -25,6 +25,6 @@ entries:
     name: nxrm-ha
     type: application
     urls:
-    - https://github.com/BenjaminBGO-Dev/nexus-public-charts/nxrm-ha-91.0.0.tgz
+    - https://benjaminbgo-dev.github.io/nexus-public-charts/nxrm-ha-91.0.0.tgz
     version: 91.0.0
-generated: "2026-04-08T16:41:27.771342285+02:00"
+generated: "2026-04-15T09:33:48.832054791+02:00"
